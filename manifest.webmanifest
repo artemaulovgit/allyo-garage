@@ -2,15 +2,15 @@
   "name": "Аллё Гараж! — сервис по масложору",
   "short_name": "Аллё Гараж",
   "description": "Диагностика масложора, водородная раскоксовка и ПАО-масла в Нижнем Новгороде.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b0c0a",
   "theme_color": "#0b0c0a",
   "lang": "ru",
   "icons": [
-    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }
