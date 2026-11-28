@@ -582,6 +582,8 @@
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .success .eyebrow { justify-content: center; margin-bottom: 14px; }
 .success__title { font-size: clamp(30px, 4vw, 42px); line-height: 1.05; }
+.success__title:focus,
+.success__title:focus-visible { outline: none; }
 .success__title em { font-style: normal; color: var(--lime); }
 .success__lead { margin: 14px auto 24px; max-width: 520px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .success__lead strong { color: var(--ink); font-family: var(--font-mono); letter-spacing: .04em; }
