@@ -5,4 +5,4 @@ Disallow: /api/
 Disallow: /booking-server/
 Disallow: /assets/img/og-card.html
 
-Sitemap: https://allyo-garage.ru/sitemap.xml
+Sitemap: https://artemaulovgit.github.io/allyo-garage/sitemap.xml
