@@ -1,0 +1,8 @@
+﻿User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /booking-server/
+Disallow: /assets/img/og-card.html
+
+Sitemap: https://allyo-garage.ru/sitemap.xml

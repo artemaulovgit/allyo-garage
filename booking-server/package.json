@@ -1,0 +1,13 @@
+{
+  "name": "allyo-garage-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Сайт и онлайн-запись Аллё Гараж! без зависимостей",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

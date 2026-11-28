@@ -1,0 +1,12 @@
+# служебное
+_shots/
+.edge-*/
+qa.mjs
+find-overflow.mjs
+mobile-shots.mjs
+*.log
+
+# секреты и данные заявок
+booking-server/.env
+booking-server/data/bookings.json
+booking-server/data/*.tmp

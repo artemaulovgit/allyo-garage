@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Заявки — Аллё Гараж!</title>
+    <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css">
+    <style>
+        :root {
+            --bg: #0b0c0a; --surface: #141710; --line: rgba(241,244,232,.11);
+            --ink: #f1f4e8; --muted: #a2aa97; --muted2: #78806e;
+            --lime: #c8ff4d; --oil: #ff9f43; --danger: #ff6152; --blue: #67f5d8;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+            font-family: 'Montserrat', system-ui, sans-serif; font-size: 14px;
+            background-image: radial-gradient(60% 40% at 80% 0%, rgba(200,255,77,.06), transparent 60%);
+        }
+        a { color: inherit; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 22px 60px; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+        .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+        .brand b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--lime); color: #0b0c0a; font-family: 'Unbounded', sans-serif; }
+        .brand span { font-family: 'Unbounded', sans-serif; font-size: 12px; letter-spacing: .06em; }
+        .brand small { display: block; margin-top: 3px; font-family: ui-monospace, Consolas, monospace; font-size: 8px; letter-spacing: .14em; color: var(--muted2); text-transform: uppercase; }
+        .head-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+            height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px;
+            background: rgba(255,255,255,.025); color: var(--ink); text-decoration: none;
+            font: 700 10px 'Montserrat', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+        }
+        .btn:hover { border-color: rgba(200,255,77,.4); }
+        .btn--lime { background: var(--lime); border-color: var(--lime); color: #0b0c0a; }
+        .btn--sm { height: 30px; padding: 0 10px; font-size: 8.5px; }
+        .token { display: flex; gap: 7px; align-items: center; }
+        .token input { width: 210px; height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: rgba(0,0,0,.25); color: var(--ink); font-size: 12px; }
+        h1 { margin: 30px 0 6px; font-family: 'Unbounded', sans-serif; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; letter-spacing: -.03em; }
+        .lead { color: var(--muted); font-size: 12px; margin-bottom: 24px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+        .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: rgba(20,23,16,.55); }
+        .stat b { display: block; font-family: 'Unbounded', sans-serif; font-size: 24px; color: var(--lime); letter-spacing: -.03em; }
+        .stat span { font-family: ui-monospace, Consolas, monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted2); }
+        .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+        .tab { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 700 9px 'Montserrat', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+        .tab.is-active { background: var(--lime); border-color: var(--lime); color: #0b0c0a; }
+        .list { display: grid; gap: 9px; }
+        .card { border: 1px solid var(--line); border-radius: 14px; background: rgba(20,23,16,.62); overflow: hidden; }
+        .card__top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--line); background: rgba(0,0,0,.18); flex-wrap: wrap; }
+        .id { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--lime); }
+        .when { font-family: ui-monospace, Consolas, monospace; font-size: 10px; color: var(--muted); }
+        .status { padding: 3px 8px; border: 1px solid; border-radius: 999px; font: 700 8px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+        .status--new { color: var(--oil); border-color: rgba(255,159,67,.4); background: rgba(255,159,67,.06); }
+        .status--confirmed { color: var(--lime); border-color: rgba(200,255,77,.4); background: rgba(200,255,77,.06); }
+        .status--cancelled { color: var(--danger); border-color: rgba(255,97,82,.35); background: rgba(255,97,82,.06); }
+        .status--done { color: var(--blue); border-color: rgba(103,245,216,.35); background: rgba(103,245,216,.06); }
+        .card__body { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; padding: 15px 16px; }
+        .field small { display: block; margin-bottom: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 7.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
+        .field b { font-weight: 600; font-size: 12.5px; }
+        .field p { margin: 5px 0 0; font-size: 11px; line-height: 1.45; color: var(--muted); }
+        .card__actions { display: flex; gap: 6px; padding: 0 16px 14px; flex-wrap: wrap; }
+        .price { font-family: 'Unbounded', sans-serif; font-size: 14px; }
+        .empty { padding: 50px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted2); }
+        .error { margin: 14px 0; padding: 12px 14px; border: 1px solid rgba(255,97,82,.3); border-radius: 9px; background: rgba(255,97,82,.06); color: var(--danger); font-size: 12px; }
+        .hidden { display: none !important; }
+        .footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 8px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted2); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+        @media (max-width: 760px) {
+            .stats { grid-template-columns: 1fr 1fr; }
+            .card__body { grid-template-columns: 1fr; gap: 12px; }
+            .token input { width: 100%; }
+            .token { width: 100%; }
+            .head-actions { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a class="brand" href="../index.html">
+            <b>А!</b>
+            <span>АЛЛЁ ГАРАЖ!<small>панель заявок</small></span>
+        </a>
+        <div class="head-actions">
+            <div class="token">
+                <input type="password" id="token" placeholder="Токен администратора" autocomplete="current-password">
+                <button class="btn btn--lime" id="save">Войти</button>
+            </div>
+            <a class="btn" href="../index.html">На сайт</a>
+            <button class="btn" id="refresh">Обновить</button>
+            <a class="btn" id="csv" href="#" download>CSV</a>
+        </div>
+    </header>
+
+    <h1>Заявки</h1>
+    <p class="lead">Новые записи с сайта. Подтвердите время звонком или в мессенджере — клиент получит уведомление от мастера.</p>
+
+    <div class="stats">
+        <div class="stat"><b id="s-new">0</b><span>новые</span></div>
+        <div class="stat"><b id="s-confirmed">0</b><span>подтверждены</span></div>
+        <div class="stat"><b id="s-today">0</b><span>на сегодня</span></div>
+        <div class="stat"><b id="s-total">0</b><span>всего</span></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+        <button class="tab is-active" data-filter="all">все</button>
+        <button class="tab" data-filter="new">новые</button>
+        <button class="tab" data-filter="confirmed">подтверждённые</button>
+        <button class="tab" data-filter="cancelled">отменённые</button>
+        <button class="tab" data-filter="done">выполненные</button>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+    <div id="list" class="list"></div>
+
+    <div class="footer">
+        <span>Аллё Гараж! · панель заявок</span>
+        <span id="updated">—</span>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    var $ = function (s, c) { return (c || document).querySelector(s); };
+    var listEl = $('#list');
+    var errorEl = $('#error');
+    var tokenInput = $('#token');
+    var state = { token: localStorage.getItem('allyo_admin_token') || '', data: [], filter: 'all' };
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function showError(text) {
+        errorEl.textContent = text;
+        errorEl.classList.toggle('hidden', !text);
+    }
+    function fmtPhone(v) {
+        var d = String(v || '').replace(/\D/g, '');
+        if (d.length === 11) return '+7 (' + d.slice(1, 4) + ') ' + d.slice(4, 7) + '-' + d.slice(7, 9) + '-' + d.slice(9, 11);
+        return v || '';
+    }
+    function fmtDate(key) {
+        if (!key) return '';
+        var p = key.split('-');
+        return p[2] + '.' + p[1] + '.' + p[0];
+    }
+    function fmtCreated(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+    function statusLabel(s) {
+        return { new: 'новая', confirmed: 'подтверждена', cancelled: 'отменена', done: 'выполнена' }[s] || s;
+    }
+    function render() {
+        var stats = { new: 0, confirmed: 0, cancelled: 0, done: 0, today: 0, total: state.data.length };
+        var today = new Date().toISOString().slice(0, 10);
+        state.data.forEach(function (b) {
+            stats[b.status] = (stats[b.status] || 0) + 1;
+            if (b.date === today) stats.today += 1;
+        });
+        $('#s-new').textContent = stats.new;
+        $('#s-confirmed').textContent = stats.confirmed;
+        $('#s-today').textContent = stats.today;
+        $('#s-total').textContent = stats.total;
+
+        var rows = state.data.filter(function (b) { return state.filter === 'all' || b.status === state.filter; });
+        if (!rows.length) {
+            listEl.innerHTML = '<div class="empty">' + (state.token ? 'Заявок пока нет. Как только кто-то запишется — появится здесь.' : 'Введите токен администратора, чтобы увидеть заявки.') + '</div>';
+            return;
+        }
+        listEl.innerHTML = rows.map(function (b) {
+            var phone = String(b.phone || '').replace(/\D/g, '');
+            var wa = 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Здравствуйте, ' + b.name + '! Это Аллё Гараж! по заявке ' + b.id + '. Подтверждаю запись на ' + fmtDate(b.date) + ' в ' + b.time + '.');
+            return '<article class="card">' +
+                '<div class="card__top">' +
+                    '<span class="id">' + esc(b.id) + '</span>' +
+                    '<span class="when">' + fmtDate(b.date) + ' · ' + esc(b.time) + ' · ' + esc(b.serviceTitle) + '</span>' +
+                    '<span class="status status--' + esc(b.status) + '">' + statusLabel(b.status) + '</span>' +
+                '</div>' +
+                '<div class="card__body">' +
+                    '<div class="field"><small>клиент</small><b>' + esc(b.name) + '</b><p><a href="tel:+' + esc(phone) + '">' + esc(fmtPhone(phone)) + '</a> · ' + esc(b.contactMethod) + '</p></div>' +
+                    '<div class="field"><small>авто</small><b>' + esc(b.car.model) + (b.car.year ? ', ' + esc(b.car.year) : '') + '</b><p>' + esc((b.car.engine || '') + (b.car.mileage ? ' · ' + b.car.mileage + ' тыс. км' : '')) + '</p></div>' +
+                    '<div class="field"><small>стоимость</small><b class="price">' + esc(b.price) + '</b><p>создана ' + fmtCreated(b.createdAt) + '</p></div>' +
+                '</div>' +
+                (b.comment ? '<div class="field" style="padding:0 16px 12px;"><small>комментарий</small><p>' + esc(b.comment) + '</p></div>' : '') +
+                '<div class="card__actions">' +
+                    (b.status === 'new' ? '<button class="btn btn--sm btn--lime" data-id="' + esc(b.id) + '" data-status="confirmed">Подтвердить</button>' : '') +
+                    (b.status !== 'done' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="done">Выполнена</button>' : '') +
+                    (b.status !== 'cancelled' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="cancelled">Отменить</button>' : '') +
+                    (b.status === 'cancelled' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="new">Вернуть</button>' : '') +
+                    '<a class="btn btn--sm" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
+                    '<a class="btn btn--sm" href="tel:+' + esc(phone) + '">Позвонить</a>' +
+                '</div>' +
+            '</article>';
+        }).join('');
+    }
+
+    async function load() {
+        if (!state.token) { render(); return; }
+        showError('');
+        $('#csv').href = '/api/export.csv?token=' + encodeURIComponent(state.token);
+        try {
+            var res = await fetch('/api/bookings?token=' + encodeURIComponent(state.token), { headers: { 'X-Admin-Token': state.token } });
+            var data = await res.json().catch(function () { return {}; });
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Не удалось загрузить заявки');
+            state.data = data.bookings || [];
+            render();
+            $('#updated').textContent = 'обновлено ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+            showError(e.message);
+            render();
+        }
+    }
+
+    $('#save').addEventListener('click', function () {
+        state.token = tokenInput.value.trim();
+        localStorage.setItem('allyo_admin_token', state.token);
+        load();
+    });
+    tokenInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') $('#save').click();
+    });
+    $('#refresh').addEventListener('click', load);
+    $('#tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('.tab');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) { t.classList.toggle('is-active', t === btn); });
+        render();
+    });
+    listEl.addEventListener('click', async function (e) {
+        var btn = e.target.closest('[data-status]');
+        if (!btn) return;
+        btn.disabled = true;
+        try {
+            var res = await fetch('/api/bookings/' + encodeURIComponent(btn.getAttribute('data-id')), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json', 'X-Admin-Token': state.token },
+                body: JSON.stringify({ status: btn.getAttribute('data-status') })
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Не удалось обновить');
+            await load();
+        } catch (err) {
+            showError(err.message);
+            btn.disabled = false;
+        }
+    });
+
+    tokenInput.value = state.token;
+    load();
+})();
+</script>
+</body>
+</html>
