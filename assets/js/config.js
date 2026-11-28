@@ -21,9 +21,11 @@ window.ALLYO = {
   reviewCount: '14',
 
   booking: {
-    // Куда отправлять заявку. Если сервер не подключён — сработает запасной
-    // вариант: заявка сохранится на устройстве и откроется WhatsApp с текстом.
-    endpoint: '/api/booking',
+    // На GitHub Pages и при открытии файла сервера нет — заявка уходит
+    // в WhatsApp. На своём сервере (localhost / VPS) работает API.
+    endpoint: (location.protocol === 'file:' || /(^|\.)github\.io$/.test(location.hostname))
+      ? ''
+      : '/api/booking',
     horizonDays: 21,          // на сколько дней вперёд показываем календарь
     closedDays: [0, 6],       // 0 — воскресенье, 6 — суббота
     slots: ['09:00', '11:00', '13:00', '15:00', '17:00'],
