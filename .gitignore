@@ -10,3 +10,4 @@ mobile-shots.mjs
 booking-server/.env
 booking-server/data/bookings.json
 booking-server/data/*.tmp
+booking-server/staff.json

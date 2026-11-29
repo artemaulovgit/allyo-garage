@@ -1,6 +1,7 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /cabinet
 Disallow: /api/
 Disallow: /booking-server/
 Disallow: /assets/img/og-card.html
