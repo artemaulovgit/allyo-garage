@@ -98,8 +98,8 @@
     <p class="lead">Новые записи с сайта. Подтвердите время звонком или в мессенджере — клиент получит уведомление от мастера.</p>
 
     <div class="stats">
-        <div class="stat"><b id="s-new">0</b><span>новые</span></div>
-        <div class="stat"><b id="s-confirmed">0</b><span>подтверждены</span></div>
+        <div class="stat"><b id="s-new">0</b><span data-plural="new">новые</span></div>
+        <div class="stat"><b id="s-confirmed">0</b><span data-plural="confirmed">подтверждены</span></div>
         <div class="stat"><b id="s-today">0</b><span>на сегодня</span></div>
         <div class="stat"><b id="s-total">0</b><span>всего</span></div>
     </div>
@@ -157,6 +157,14 @@
     function statusLabel(s) {
         return { new: 'новая', confirmed: 'подтверждена', cancelled: 'отменена', done: 'выполнена' }[s] || s;
     }
+    function plural(n, forms) {
+        var a = Math.abs(n) % 100;
+        var b = a % 10;
+        if (a > 10 && a < 20) return forms[2];
+        if (b > 1 && b < 5) return forms[1];
+        if (b === 1) return forms[0];
+        return forms[2];
+    }
     function render() {
         var stats = { new: 0, confirmed: 0, cancelled: 0, done: 0, today: 0, total: state.data.length };
         var today = new Date().toISOString().slice(0, 10);
@@ -169,7 +177,19 @@
         $('#s-today').textContent = stats.today;
         $('#s-total').textContent = stats.total;
 
+        var newLabel = document.querySelector('[data-plural="new"]');
+        var confirmedLabel = document.querySelector('[data-plural="confirmed"]');
+        if (newLabel) newLabel.textContent = plural(stats.new, ['новая', 'новые', 'новых']);
+        if (confirmedLabel) confirmedLabel.textContent = plural(stats.confirmed, ['подтверждена', 'подтверждены', 'подтверждено']);
+
         var rows = state.data.filter(function (b) { return state.filter === 'all' || b.status === state.filter; });
+        var rank = { new: 0, confirmed: 1, done: 2, cancelled: 3 };
+        rows.sort(function (a, b) {
+            var ra = rank[a.status] === undefined ? 9 : rank[a.status];
+            var rb = rank[b.status] === undefined ? 9 : rank[b.status];
+            if (ra !== rb) return ra - rb;
+            return (a.date + ' ' + a.time).localeCompare(b.date + ' ' + b.time);
+        });
         if (!rows.length) {
             listEl.innerHTML = '<div class="empty">' + (state.token ? 'Заявок пока нет. Как только кто-то запишется — появится здесь.' : 'Введите токен администратора, чтобы увидеть заявки.') + '</div>';
             return;
@@ -191,7 +211,7 @@
                 (b.comment ? '<div class="field" style="padding:0 16px 12px;"><small>комментарий</small><p>' + esc(b.comment) + '</p></div>' : '') +
                 '<div class="card__actions">' +
                     (b.status === 'new' ? '<button class="btn btn--sm btn--lime" data-id="' + esc(b.id) + '" data-status="confirmed">Подтвердить</button>' : '') +
-                    (b.status !== 'done' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="done">Выполнена</button>' : '') +
+                    (b.status !== 'done' && b.status !== 'cancelled' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="done">Выполнена</button>' : '') +
                     (b.status !== 'cancelled' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="cancelled">Отменить</button>' : '') +
                     (b.status === 'cancelled' ? '<button class="btn btn--sm" data-id="' + esc(b.id) + '" data-status="new">Вернуть</button>' : '') +
                     '<a class="btn btn--sm" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' +
